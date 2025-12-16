@@ -1,0 +1,270 @@
+/* Toolbar Container */
+.toolbar-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card-bg);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Menu Bar */
+.toolbar-menu-bar {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.toolbar-menu-item {
+    position: relative;
+}
+
+.toolbar-menu-button {
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.toolbar-menu-button:hover,
+.toolbar-menu-button.active {
+    background: var(--input-bg);
+    color: var(--primary);
+}
+
+/* Dropdown Menu */
+.toolbar-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    min-width: 180px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    overflow: hidden;
+    animation: dropdownSlide 0.2s ease;
+}
+
+@keyframes dropdownSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toolbar-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.toolbar-dropdown-item:hover {
+    background: var(--input-bg);
+    color: var(--primary);
+}
+
+.toolbar-dropdown-item svg {
+    color: var(--subtle);
+}
+
+.toolbar-dropdown-item:hover svg {
+    color: var(--primary);
+}
+
+/* Icon Toolbar */
+.toolbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    margin: 0 6px;
+}
+
+/* Icon Buttons */
+.toolbar-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar-icon-btn:hover {
+    background: var(--input-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.toolbar-icon-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar-icon-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.toolbar-icon-btn.active:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+/* Select Dropdowns */
+.toolbar-select {
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    min-width: 120px;
+}
+
+.toolbar-select-small {
+    min-width: 80px;
+}
+
+.toolbar-select:hover {
+    border-color: var(--primary);
+    background: var(--input-bg);
+}
+
+.toolbar-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.toolbar-select option {
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 8px;
+}
+
+/* Overlay for closing dropdowns */
+.toolbar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: transparent;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .toolbar-menu-bar {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .toolbar-icons {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .toolbar-icon-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .toolbar-select {
+        min-width: 100px;
+        font-size: 0.8rem;
+    }
+
+    .toolbar-select-small {
+        min-width: 70px;
+    }
+
+    .toolbar-divider {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .toolbar-menu-button {
+        font-size: 0.85rem;
+        padding: 5px 10px;
+    }
+
+    .toolbar-icons {
+        gap: 4px;
+    }
+
+    .toolbar-group {
+        gap: 3px;
+    }
+
+    .toolbar-select {
+        min-width: 90px;
+        padding: 6px 10px;
+    }
+}
+
+/* Fullscreen Mode */
+.editor-page.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg);
+}
+
+.editor-page.fullscreen .toolbar-container {
+    position: sticky;
+    top: 0;
+}
+
+.editor-page.fullscreen .editor-container {
+    height: calc(100vh - 120px);
+}

@@ -1,0 +1,142 @@
+:root {
+    /* Light Theme Variables */
+    --bg: #f8f9fc;
+    --card-bg: #ffffff;
+    --card-bg-rgb: 255, 255, 255;
+    --text: #1a202c;
+    --border: #e2e8f0;
+    --subtle: #6b7280;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --danger-hover: #fecaca;
+    --radius: 12px;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    --input-bg: #f9fafb;
+    --navbar-bg: #ffffff;
+    --btn-text: #ffffff;
+    --network-color: rgba(79, 70, 229, 0.15);
+    --dot-color: rgba(79, 70, 229, 0.3);
+
+    /* Auth Button Tokens */
+    --auth-btn-bg: #e0e7ff;
+    --auth-btn-text: #1a202c;
+}
+
+[data-theme='dark'] {
+    /* Dark Theme Variables */
+    --bg: #121212;
+    --card-bg: #1e1e2f;
+    --card-bg-rgb: 30, 30, 47;
+    --text: #f5f5f5;
+    --border: #2d2d44;
+    --subtle: #a0a0a0;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --accent: #34d399;
+    --accent-hover: #10b981;
+    --danger: #f87171;
+    --danger-bg: #450a0a;
+    --danger-hover: #7f1d1d;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    --input-bg: #2d2d44;
+    --navbar-bg: #1e1e2f;
+    --btn-text: #ffffff;
+    --network-color: rgba(99, 102, 241, 0.1);
+    --dot-color: rgba(99, 102, 241, 0.25);
+
+    /* Auth Button Tokens */
+    --auth-btn-bg: var(--primary);
+    --auth-btn-text: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    position: relative;
+}
+
+/* Real-time Collaboration Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.4;
+    background-image:
+        radial-gradient(circle at 20% 30%, var(--network-color) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, var(--network-color) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, var(--network-color) 0%, transparent 50%);
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.6;
+    background-image:
+        radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    animation: networkPulse 15s ease-in-out infinite;
+}
+
+@keyframes networkPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.05);
+    }
+}
+
+* {
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* Theme Toggle Button Styling */
+.theme-toggle-btn {
+    background: var(--primary);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95) rotate(-15deg);
+}

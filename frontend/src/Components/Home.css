@@ -1,0 +1,167 @@
+/* Background */
+.home-page {
+  min-height: calc(100vh - 56px);
+  /* Account for navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: transparent;
+  color: var(--text);
+}
+
+/* Main hero container */
+.hero-card {
+  max-width: 700px;
+  text-align: center;
+  padding: 60px 50px;
+  border-radius: 25px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border);
+  animation: fadeInUp 1s ease;
+}
+
+/* Fade animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Title */
+.home-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.brand {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+
+  50% {
+    filter: hue-rotate(10deg);
+  }
+}
+
+/* Tagline */
+.home-tagline {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-top: 15px;
+  color: var(--subtle);
+  font-style: italic;
+}
+
+/* Description */
+.home-description {
+  margin-top: 25px;
+  font-size: 1.15rem;
+  color: var(--text);
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* Buttons container */
+.cta-buttons {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Button styling with modern hover effects */
+.btn-hover {
+  padding: 14px 32px;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--btn-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 1.05rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.btn-hover::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.btn-hover:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-hover:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
+}
+
+.btn-hover:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 2.5rem;
+  }
+
+  .home-tagline {
+    font-size: 1.2rem;
+  }
+
+  .home-description {
+    font-size: 1rem;
+  }
+
+  .hero-card {
+    padding: 40px 30px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn-hover {
+    width: 100%;
+    max-width: 300px;
+  }
+}
